@@ -1,1 +1,1 @@
-Welcome to the saev wiki!
+This wiki is just a link to the [logbook](/OSU-NLP-Group/saev/wiki/Trait-Discovery-Logbook).
