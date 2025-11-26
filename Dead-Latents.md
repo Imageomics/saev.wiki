@@ -21,4 +21,25 @@ My options, based on prior work, include:
 
 Starting with (1) seems super easy and reasonable. 
 Doing (2) seems like I need to do a bunch of forward passes, which seems bad. 
-3 and 4 seem reasonable as well, but I don't really like throwing additional loss terms into my objective
+3 and 4 seem reasonable as well, but I don't really like throwing additional loss terms into my objective.
+
+So I am going to:
+
+1. Train ReLU and TopK on ADE20K
+2. Add better W_dec/W_enc initalization using datapoint init + transposes
+3. Train ReLU and TopK on ADE20K and FishVista with the better initialization.
+
+I will then compare something like this:
+
+| Activation | Initialization | Dataset | Dead Unit % |
+|---|---|---|---|
+| ReLU | Kaiming | ADE20K |  |
+| ReLU | Kaiming | FishVista | 77.6% |
+| ReLU | Datapoint | ADE20K | |
+| ReLU | Datapoint | FishVista | |
+| TopK | Kaiming | ADE20K | |
+| TopK | Kaiming | FishVista | 86.0% |
+| TopK | Datapoint | ADE20K | |
+| TopK | Datapoint | FishVista | |
+
+And that will help us.
