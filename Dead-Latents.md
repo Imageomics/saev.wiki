@@ -29,17 +29,17 @@ So I am going to:
 2. Add better W_dec/W_enc initalization using datapoint init + transposes
 3. Train ReLU and TopK on ADE20K and FishVista with the better initialization.
 
-I will then compare something like this:
+For all checkpoints trained on layer 24/24:
 
 | Activation | Initialization | Dataset | Dead Unit % |
 |---|---|---|---|
-| ReLU | Kaiming | ADE20K |  |
-| ReLU | Kaiming | FishVista | 77.6% |
-| ReLU | Datapoint | ADE20K | |
-| ReLU | Datapoint | FishVista | |
-| TopK | Kaiming | ADE20K | |
-| TopK | Kaiming | FishVista | 86.0% |
-| TopK | Datapoint | ADE20K | |
-| TopK | Datapoint | FishVista | |
+| ReLU | Kaiming | ImageNet-1K | 38.89 |
+| ReLU | Kaiming | FishVista | 46.96 |
+| ReLU | Datapoint | ImageNet-1K | 31.44 |
+| ReLU | Datapoint | FishVista | 54.28 |
+| TopK | Kaiming | ImageNet-1K | 53.08 |
+| TopK | Kaiming | FishVista | 79.09 |
+| TopK | Datapoint | ImageNet-1K | 47.22 |
+| TopK | Datapoint | FishVista | 77.64 |
 
-And that will help us.
+
