@@ -28,7 +28,6 @@ So I am going to:
 1. Train ReLU and TopK on ADE20K
 2. Add better W_dec/W_enc initalization using datapoint init + transposes
 3. Train ReLU and TopK on ADE20K and FishVista with the better initialization.
-
 For all checkpoints trained on layer 24/24:
 
 | Activation | Initialization | Dataset | Dead Unit % |
@@ -41,5 +40,28 @@ For all checkpoints trained on layer 24/24:
 | TopK | Kaiming | FishVista | 79.09 |
 | TopK | Datapoint | ImageNet-1K | 47.22 |
 | TopK | Datapoint | FishVista | 77.64 |
+
+For all checkpoints across layers 14, 16, 18, 20, 22 and 24:
+
+| Activation | Initialization | Dataset | Dead Unit % |
+|---|---|---|---|
+| ReLU | Kaiming | ImageNet-1K | 17.98 |
+| ReLU | Kaiming | FishVista | 36.80 |
+| ReLU | Datapoint | ImageNet-1K | 17.88 |
+| ReLU | Datapoint | FishVista | 51.33 |
+| TopK | Kaiming | ImageNet-1K | 29.12 |
+| TopK | Kaiming | FishVista | 55.20 |
+| TopK | Datapoint | ImageNet-1K | 13.35 |
+| TopK | Datapoint | FishVista | 51.46 |
+
+
+## Possible Fixes
+
+> We've had success fixing dead neurons using the Muon or Signum optimizers, or by adding a linear k-decay schedule (all available in EleutherAI/sparsify). The alternative optimizers also seem to speed up training a lot (~50% reduction).
+
+> Another approach ... has been adding a small penalty term on the standard deviation of the encoder pre-act (i.e., before the top-k) means across the batch dimension. This has basically eliminated my dead neuron woes.
+
+[source](https://www.lesswrong.com/posts/tLCBJn3NcSNzi5xng/deep-sparse-autoencoders-yield-interpretable-features-too?commentId=vJuDLXreckoziig6R)
+
 
 
