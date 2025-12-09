@@ -63,5 +63,5 @@ For all checkpoints across layers 14, 16, 18, 20, 22 and 24:
 
 [source](https://www.lesswrong.com/posts/tLCBJn3NcSNzi5xng/deep-sparse-autoencoders-yield-interpretable-features-too?commentId=vJuDLXreckoziig6R)
 
-
+*Update 12/08/2025:* Muon alone did not fix our dead latent problem. I'm adding AuxK and will report back.
 
